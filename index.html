@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<!-- SEO -->
+<title>OT-RAID — AI-Powered OT Ransomware Detection for Any Sector</title>
+<meta name="description" content="OT-RAID delivers real-time, zero-day ransomware detection for any OT system — manufacturing, energy, water, transport, and critical infrastructure. AI-powered, agentless, no signatures required. UWE Bristol research project."/>
+<meta name="keywords" content="OT security, OT ransomware detection, ICS security, SCADA security, legacy OT, zero-day detection, AI cybersecurity, manufacturing security, UWE Bristol"/>
+<meta name="author" content="Dr Shanshan Zhao, UWE Bristol"/>
+<meta name="robots" content="index, follow"/>
+
+<!-- Open Graph (LinkedIn, Facebook sharing) -->
+<meta property="og:title" content="OT-RAID — AI-Powered OT Ransomware Detection"/>
+<meta property="og:description" content="Real-time, zero-day ransomware detection for any OT system across manufacturing, energy, water, transport and critical infrastructure. No agents. No signatures. No expertise required."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://ot-raid.github.io"/>
+<meta property="og:image" content="https://ot-raid.github.io/og-image.png"/>
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="OT-RAID — AI-Powered OT Ransomware Detection"/>
+<meta name="twitter:description" content="Real-time, zero-day ransomware detection for any OT system. No agents. No signatures. For SMEs in manufacturing, energy, water, transport and critical infrastructure."/>
+
+<!-- Canonical -->
+<link rel="canonical" href="https://ot-raid.github.io"/>
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230A1628'/><text x='4' y='24' font-size='20' font-family='monospace' fill='%2300D4FF'>⬡</text></svg>"/>
+
+<!-- Fonts with display=swap for performance -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+<!-- GitHub Pages does not need a base href -->
+
+<style>
+/* ── RESET & BASE ─────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy:   #0A1628;
+  --navy2:  #0F2040;
+  --navy3:  #162A50;
+  --red:    #E03030;
+  --cyan:   #00D4FF;
+  --cyan2:  #00A8CC;
+  --white:  #F0F4F8;
+  --gray:   #4A5568;
+  --gray2:  #8899AA;
+  --border: rgba(0,212,255,0.15);
+  --ff-head: 'Space Grotesk', sans-serif;
+  --ff-body: 'Inter', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--ff-body);
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ── NAV ─────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%; height: 64px;
+  background: rgba(10,22,40,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--ff-head);
+  font-size: 20px; font-weight: 700; letter-spacing: -.02em;
+}
+.nav-logo span { color: var(--cyan); }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-size: 14px; font-weight: 500; color: var(--gray2);
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--cyan); }
+.nav-cta {
+  font-family: var(--ff-head);
+  font-size: 13px; font-weight: 600;
+  background: var(--cyan); color: var(--navy);
+  padding: 8px 20px; border-radius: 6px;
+  transition: opacity .2s;
+}
+.nav-cta:hover { opacity: .85; }
+
+/* ── HERO ─────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 100px 5% 80px;
+  position: relative; overflow: hidden;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+  max-width: 1200px; margin: 0 auto; width: 100%;
+}
+.hero-eyebrow {
+  font-size: 12px; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--cyan);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before {
+  content: ''; display: block;
+  width: 32px; height: 1px; background: var(--cyan);
+}
+.hero-h1 {
+  font-family: var(--ff-head);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 700; line-height: 1.08;
+  letter-spacing: -.03em; margin-bottom: 24px;
+}
+.hero-h1 em { color: var(--cyan); font-style: normal; }
+.hero-sub {
+  font-size: 17px; color: var(--gray2); line-height: 1.7;
+  max-width: 520px; margin-bottom: 40px;
+}
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  font-family: var(--ff-head);
+  font-size: 15px; font-weight: 600;
+  background: var(--cyan); color: var(--navy);
+  padding: 14px 28px; border-radius: 8px;
+  transition: all .2s;
+}
+.btn-primary:hover { background: var(--cyan2); transform: translateY(-1px); }
+.btn-secondary {
+  font-family: var(--ff-head);
+  font-size: 15px; font-weight: 600;
+  border: 1.5px solid var(--border);
+  color: var(--white);
+  padding: 14px 28px; border-radius: 8px;
+  transition: all .2s;
+}
+.btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+
+/* ── RADAR ─────────────────────────────────── */
+.hero-visual {
+  display: flex; justify-content: center; align-items: center;
+  position: relative;
+}
+.radar-wrap {
+  width: 420px; height: 420px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.radar-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid var(--border);
+  animation: radar-expand 3s ease-out infinite;
+}
+.radar-ring:nth-child(1) { width: 100px; height: 100px; animation-delay: 0s; }
+.radar-ring:nth-child(2) { width: 200px; height: 200px; animation-delay: .6s; }
+.radar-ring:nth-child(3) { width: 300px; height: 300px; animation-delay: 1.2s; }
+.radar-ring:nth-child(4) { width: 400px; height: 400px; animation-delay: 1.8s; }
+@keyframes radar-expand {
+  0%   { opacity: 0; transform: scale(.7); }
+  20%  { opacity: .7; }
+  100% { opacity: 0; transform: scale(1.05); }
+}
+.radar-core {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,255,.3), rgba(0,212,255,.05));
+  border: 1.5px solid var(--cyan);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; z-index: 2;
+}
+.radar-core::after {
+  content: '';
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 20px var(--cyan), 0 0 40px rgba(0,212,255,.4);
+  animation: pulse-core 2s ease-in-out infinite;
+}
+@keyframes pulse-core {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.15); opacity: .7; }
+}
+.threat-dot {
+  position: absolute; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 12px var(--red);
+  animation: threat-blink 2.5s ease-in-out infinite;
+}
+.threat-dot:nth-child(5) { top: 22%; left: 64%; animation-delay: 0s; }
+.threat-dot:nth-child(6) { top: 60%; left: 20%; animation-delay: .8s; }
+.threat-dot:nth-child(7) { top: 72%; left: 72%; animation-delay: 1.6s; }
+@keyframes threat-blink {
+  0%, 100% { opacity: .3; transform: scale(.8); }
+  50%       { opacity: 1; transform: scale(1.2); }
+}
+.radar-label {
+  position: absolute; bottom: -32px;
+  font-size: 12px; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--gray2);
+}
+
+/* ── STATS STRIP ──────────────────────────── */
+.stats-strip {
+  background: var(--navy2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 32px 5%;
+}
+.stats-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: var(--ff-head);
+  font-size: 32px; font-weight: 700;
+  color: var(--cyan); margin-bottom: 4px;
+}
+.stat-lbl {
+  font-size: 12px; color: var(--gray2); line-height: 1.4;
+}
+
+/* ── SECTIONS ─────────────────────────────── */
+section { padding: 100px 5%; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-eyebrow {
+  font-size: 12px; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--cyan);
+  margin-bottom: 16px;
+}
+.section-h2 {
+  font-family: var(--ff-head);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 700; line-height: 1.15;
+  letter-spacing: -.025em; margin-bottom: 20px;
+}
+.section-h2 em { color: var(--cyan); font-style: normal; }
+.section-lead {
+  font-size: 17px; color: var(--gray2);
+  max-width: 640px; line-height: 1.7; margin-bottom: 56px;
+}
+
+/* ── PROBLEM ──────────────────────────────── */
+.problem-section { background: var(--navy); }
+.problem-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 48px; align-items: start;
+}
+.problem-list { display: flex; flex-direction: column; gap: 20px; }
+.problem-card {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  border-radius: 10px; padding: 20px 22px;
+}
+.problem-card-title {
+  font-family: var(--ff-head);
+  font-size: 15px; font-weight: 600; color: var(--white);
+  margin-bottom: 6px;
+  display: flex; align-items: center; gap: 10px;
+}
+.problem-card-title .icon { color: var(--red); font-size: 16px; }
+.problem-card-body { font-size: 13px; color: var(--gray2); line-height: 1.6; }
+.problem-quote {
+  background: var(--navy3);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 32px 28px;
+  position: relative;
+}
+.problem-quote::before {
+  content: '"';
+  font-family: var(--ff-head);
+  font-size: 80px; font-weight: 700;
+  color: var(--cyan); opacity: .15;
+  position: absolute; top: 10px; left: 20px;
+  line-height: 1;
+}
+.problem-quote p {
+  font-size: 18px; font-style: italic;
+  color: var(--white); line-height: 1.7;
+  margin-bottom: 20px; padding-top: 20px;
+}
+.problem-quote cite {
+  font-size: 13px; color: var(--gray2);
+  font-style: normal;
+}
+.problem-stat-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-top: 24px;
+}
+.mini-stat {
+  background: rgba(0,212,255,.05);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 14px 16px;
+  text-align: center;
+}
+.mini-stat-num {
+  font-family: var(--ff-head);
+  font-size: 22px; font-weight: 700; color: var(--red);
+}
+.mini-stat-lbl { font-size: 11px; color: var(--gray2); margin-top: 2px; }
+
+/* ── SOLUTION ─────────────────────────────── */
+.solution-section { background: var(--navy2); }
+.solution-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+}
+.capability-list { display: flex; flex-direction: column; gap: 16px; }
+.capability-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 18px 20px;
+  background: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color .2s;
+}
+.capability-item:hover { border-color: var(--cyan); }
+.cap-icon {
+  width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0;
+  background: rgba(0,212,255,.1);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.cap-title {
+  font-family: var(--ff-head);
+  font-size: 14px; font-weight: 600; color: var(--white);
+  margin-bottom: 4px;
+}
+.cap-body { font-size: 13px; color: var(--gray2); line-height: 1.5; }
+.solution-vp {
+  background: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 36px 32px;
+}
+.vp-title {
+  font-family: var(--ff-head);
+  font-size: 13px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--cyan);
+  margin-bottom: 24px;
+}
+.vp-row {
+  display: flex; justify-content: space-between;
+  align-items: center; padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.vp-row:last-child { border-bottom: none; }
+.vp-label { color: var(--gray2); }
+.vp-val { font-weight: 600; color: var(--white); }
+.vp-val.accent { color: var(--cyan); }
+
+/* ── SECTORS ──────────────────────────────── */
+.sectors-section { background: var(--navy); }
+.sectors-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.sector-card {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 28px 24px;
+  transition: all .2s;
+}
+.sector-card:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+.sector-icon { font-size: 28px; margin-bottom: 14px; }
+.sector-title {
+  font-family: var(--ff-head);
+  font-size: 16px; font-weight: 600; margin-bottom: 8px;
+}
+.sector-body { font-size: 13px; color: var(--gray2); line-height: 1.6; }
+.sector-tag {
+  display: inline-block; margin-top: 12px;
+  font-size: 11px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--cyan);
+  background: rgba(0,212,255,.08);
+  padding: 4px 10px; border-radius: 20px;
+}
+
+/* ── MARKET ───────────────────────────────── */
+.market-section { background: var(--navy2); }
+.market-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+}
+.market-funnel { display: flex; flex-direction: column; gap: 8px; }
+.funnel-row {
+  border-radius: 8px; padding: 16px 20px;
+  display: flex; justify-content: space-between;
+  align-items: center;
+}
+.funnel-label { font-family: var(--ff-head); font-weight: 600; font-size: 15px; }
+.funnel-sub { font-size: 12px; color: var(--gray2); margin-top: 2px; }
+.funnel-val { font-family: var(--ff-head); font-weight: 700; font-size: 20px; }
+.year-grid { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.year-card {
+  background: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.year-label { font-size: 12px; color: var(--gray2); margin-bottom: 4px; }
+.year-arr { font-family: var(--ff-head); font-size: 22px; font-weight: 700; color: var(--cyan); }
+.year-detail { font-size: 12px; color: var(--gray2); text-align: right; }
+
+/* ── TEAM ─────────────────────────────────── */
+.team-section { background: var(--navy); }
+.team-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.team-card {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 28px 24px;
+}
+.team-name {
+  font-family: var(--ff-head);
+  font-size: 17px; font-weight: 700; margin-bottom: 4px;
+}
+.team-role { font-size: 13px; color: var(--cyan); margin-bottom: 12px; }
+.team-bio { font-size: 13px; color: var(--gray2); line-height: 1.6; }
+.partner-strip {
+  margin-top: 48px;
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px 32px;
+  display: flex; gap: 32px; flex-wrap: wrap;
+  align-items: center; justify-content: center;
+}
+.partner-label {
+  font-size: 12px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--gray2);
+  width: 100%; text-align: center; margin-bottom: 4px;
+}
+.partner-item {
+  font-family: var(--ff-head);
+  font-size: 15px; font-weight: 600; color: var(--gray2);
+  transition: color .2s;
+}
+.partner-item:hover { color: var(--cyan); }
+
+/* ── CTA ──────────────────────────────────── */
+.cta-section {
+  background: linear-gradient(135deg, var(--navy2) 0%, var(--navy3) 100%);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 100px 5%;
+}
+.cta-h2 {
+  font-family: var(--ff-head);
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 700; letter-spacing: -.025em;
+  margin-bottom: 20px; line-height: 1.15;
+}
+.cta-sub {
+  font-size: 17px; color: var(--gray2);
+  max-width: 600px; margin: 0 auto 40px;
+  line-height: 1.7;
+}
+.cta-actions {
+  display: flex; gap: 16px;
+  justify-content: center; flex-wrap: wrap;
+}
+.cta-tags {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  justify-content: center; margin-top: 32px;
+}
+.cta-tag {
+  font-size: 12px; font-weight: 500;
+  color: var(--gray2); background: rgba(255,255,255,.05);
+  border: 1px solid var(--border);
+  padding: 6px 14px; border-radius: 20px;
+}
+
+/* ── FOOTER ───────────────────────────────── */
+footer {
+  background: var(--navy);
+  border-top: 1px solid var(--border);
+  padding: 32px 5%;
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 16px;
+}
+.footer-logo {
+  font-family: var(--ff-head);
+  font-size: 18px; font-weight: 700;
+}
+.footer-logo span { color: var(--cyan); }
+.footer-links {
+  display: flex; gap: 24px;
+  font-size: 13px; color: var(--gray2);
+}
+.footer-links a:hover { color: var(--cyan); }
+.footer-copy { font-size: 12px; color: var(--gray); }
+
+/* ── RESPONSIVE ───────────────────────────── */
+@media (max-width: 768px) {
+  .hero-grid, .problem-grid, .solution-grid,
+  .market-grid, .team-grid { grid-template-columns: 1fr; }
+  .sectors-grid { grid-template-columns: 1fr 1fr; }
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+  .radar-wrap { width: 280px; height: 280px; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">OT<span>-RAID</span></div>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#sectors">Sectors</a>
+    <a href="#market">Market</a>
+    <a href="#team">Team</a>
+  </div>
+  <a href="#contact" class="nav-cta">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">UWE Bristol Research Project · 2025–2026</div>
+      <h1 class="hero-h1">
+        Real-time ransomware detection for<br/>
+        <em>any OT system,<br/>any sector</em>
+      </h1>
+      <p class="hero-sub">
+        OT-RAID delivers AI-powered, hardware-level ransomware detection across manufacturing, energy, water, transport, and critical infrastructure — detecting both known and zero-day threats without signatures, without agents, and without specialist expertise.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Request a pilot</a>
+        <a href="#solution" class="btn-secondary">See how it works</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="radar-wrap">
+        <div class="radar-ring"></div>
+        <div class="radar-ring"></div>
+        <div class="radar-ring"></div>
+        <div class="radar-ring"></div>
+        <div class="threat-dot"></div>
+        <div class="threat-dot"></div>
+        <div class="threat-dot"></div>
+        <div class="radar-core"></div>
+        <div class="radar-label">Hardware-level threat detection</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">1,466</div>
+      <div class="stat-lbl">OT ransomware incidents in 2025</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">£4.56M</div>
+      <div class="stat-lbl">Average cost of a single OT breach</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">84%</div>
+      <div class="stat-lbl">Of attacks use LOTL — no signature to detect</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">80%</div>
+      <div class="stat-lbl">Of organisations run OT with known vulnerabilities</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem-section" id="problem">
+  <div class="section-inner">
+    <div class="section-eyebrow">The problem</div>
+    <h2 class="section-h2">OT systems are the<br/><em>last unprotected frontier</em></h2>
+    <p class="section-lead">Conventional security tools were built for IT. They are blind to industrial process logic, miss zero-day threats, and cost far more than SME operators can afford.</p>
+    <div class="problem-grid">
+      <div class="problem-list">
+        <div class="problem-card">
+          <div class="problem-card-title"><span class="icon">✕</span> Signatures fail against modern attacks</div>
+          <div class="problem-card-body">84% of OT attacks now use Living-off-the-Land techniques — legitimate tools repurposed as weapons. No malicious file is written to disk. There is nothing for a signature to detect.</div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-card-title"><span class="icon">✕</span> Tools are blind to OT process logic</div>
+          <div class="problem-card-body">IT security tools treat all traffic the same. They cannot distinguish a normal PLC command from a malicious one — producing high false negative rates and missing the threats that matter most.</div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-card-title"><span class="icon">✕</span> Enterprise platforms are inaccessible</div>
+          <div class="problem-card-body">Dragos, Claroty, and Nozomi cost £150,000–£1M+ per year and require specialist OT security teams to deploy. Most SME and mid-market operators are structurally excluded.</div>
+        </div>
+        <div class="problem-card">
+          <div class="problem-card-title"><span class="icon">✕</span> Detection always comes too late</div>
+          <div class="problem-card-body">Average attacker dwell time in OT environments is 42 days. By the time ransomware is detected, SCADA servers and HMIs are already encrypted — production has already stopped.</div>
+        </div>
+      </div>
+      <div>
+        <div class="problem-quote">
+          <p>The organisations with the highest ransomware exposure — SME operators running OT systems never designed for cybersecurity — are the ones least protected by any existing solution.</p>
+          <cite>— OT-RAID Research Team, UWE Bristol</cite>
+          <div class="problem-stat-grid">
+            <div class="mini-stat">
+              <div class="mini-stat-num">42 days</div>
+              <div class="mini-stat-lbl">Avg OT dwell time</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-num">96%</div>
+              <div class="mini-stat-lbl">OT incidents start from IT</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-num">10%</div>
+              <div class="mini-stat-lbl">Have full OT visibility</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-num">56%</div>
+              <div class="mini-stat-lbl">Surge in OT attacks 2025</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution-section" id="solution">
+  <div class="section-inner">
+    <div class="section-eyebrow">The solution</div>
+    <h2 class="section-h2">AI-powered detection at the<br/><em>hardware level</em></h2>
+    <p class="section-lead">OT-RAID works across any OT system — legacy or modern — without agents, without signatures, and without requiring OT security expertise to deploy or operate.</p>
+    <div class="solution-grid">
+      <div class="capability-list">
+        <div class="capability-item">
+          <div class="cap-icon">🔍</div>
+          <div>
+            <div class="cap-title">Hardware-level behavioural analytics</div>
+            <div class="cap-body">Analyses hardware-layer signals and network behaviour to baseline normal OT operations, detecting deviations that indicate ransomware — including zero-day and LOTL attacks invisible to signatures.</div>
+          </div>
+        </div>
+        <div class="capability-item">
+          <div class="cap-icon">⚡</div>
+          <div>
+            <div class="cap-title">Real-time zero-day detection</div>
+            <div class="cap-body">Identifies ransomware precursors before encryption begins — providing early warning that gives operators time to respond before production is disrupted.</div>
+          </div>
+        </div>
+        <div class="capability-item">
+          <div class="cap-icon">🏭</div>
+          <div>
+            <div class="cap-title">Process-aware industrial context</div>
+            <div class="cap-body">Understands OT protocols and industrial workflows — distinguishing normal process variation from genuine attack behaviour to minimise false negatives and alert fatigue.</div>
+          </div>
+        </div>
+        <div class="capability-item">
+          <div class="cap-icon">🔌</div>
+          <div>
+            <div class="cap-title">Agentless — any OT system, any age</div>
+            <div class="cap-body">Passive deployment with nothing installed on OT hardware. No production downtime, no system changes, no specialist expertise required. Works from day one.</div>
+          </div>
+        </div>
+      </div>
+      <div class="solution-vp">
+        <div class="vp-title">Unlike existing solutions</div>
+        <div class="vp-row">
+          <div>
+            <div class="vp-label">Agent required</div>
+          </div>
+          <div class="vp-val" style="color:var(--red)">Dragos / Claroty: network only</div>
+        </div>
+        <div class="vp-row">
+          <div><div class="vp-label">OT-RAID agent required</div></div>
+          <div class="vp-val accent">None — fully passive</div>
+        </div>
+        <div class="vp-row">
+          <div><div class="vp-label">Zero-day detection</div></div>
+          <div class="vp-val accent">Yes — behavioural, no signatures</div>
+        </div>
+        <div class="vp-row">
+          <div><div class="vp-label">OT expertise needed</div></div>
+          <div class="vp-val accent">No — self-baselining</div>
+        </div>
+        <div class="vp-row">
+          <div><div class="vp-label">Works on legacy OT</div></div>
+          <div class="vp-val accent">Yes — any system, any age</div>
+        </div>
+        <div class="vp-row">
+          <div><div class="vp-label">SME pricing</div></div>
+          <div class="vp-val accent">From £8,000/yr per site</div>
+        </div>
+        <div class="vp-row">
+          <div><div class="vp-label">Enterprise pricing</div></div>
+          <div class="vp-val" style="color:var(--red)">£150K–£1M+ per year</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section class="sectors-section" id="sectors">
+  <div class="section-inner">
+    <div class="section-eyebrow">Who we protect</div>
+    <h2 class="section-h2">Any organisation that<br/><em>depends on OT systems</em></h2>
+    <p class="section-lead">OT-RAID is sector-agnostic. If your organisation runs operational technology — whether in a factory, a substation, a treatment plant, or an airport — OT-RAID protects it.</p>
+    <div class="sectors-grid">
+      <div class="sector-card">
+        <div class="sector-icon">🏭</div>
+        <div class="sector-title">Manufacturing</div>
+        <div class="sector-body">Automotive, food & drink, pharmaceutical, metals, fabrication. PLCs, CNC machines, SCADA, MES systems. #1 ransomware target sector four years running.</div>
+        <div class="sector-tag">Priority 1</div>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">⚡</div>
+        <div class="sector-title">Energy & Utilities</div>
+        <div class="sector-body">Power generation, gas distribution, renewables, district heating. Substation SCADA, grid management systems. NIS2 essential entity — highest regulatory urgency.</div>
+        <div class="sector-tag">Priority 1</div>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">💧</div>
+        <div class="sector-title">Water & Wastewater</div>
+        <div class="sector-body">Drinking water treatment, distribution networks, wastewater management. Most legacy-heavy OT environments — many SCADA systems 20+ years old.</div>
+        <div class="sector-tag">Priority 2</div>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">🚂</div>
+        <div class="sector-title">Transport & Logistics</div>
+        <div class="sector-body">Rail operators, port automation, road logistics with OT. Signalling systems, SCADA, terminal management. NIS2 essential entity scope.</div>
+        <div class="sector-tag">Priority 2</div>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">✈️</div>
+        <div class="sector-title">Aerospace Supply Chains</div>
+        <div class="sector-body">Tier 2/3 aerospace component manufacturers. CNC machining, assembly line OT, test equipment. MoD supply chain cybersecurity requirements.</div>
+        <div class="sector-tag">Priority 2</div>
+      </div>
+      <div class="sector-card">
+        <div class="sector-icon">🏛️</div>
+        <div class="sector-title">Critical National Infrastructure</div>
+        <div class="sector-body">Any CNI operator running OT systems across sectors. Formal NIS2 and UK CS&R Bill obligations creating regulatory buying urgency from 2026.</div>
+        <div class="sector-tag">Priority 3</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="market-section" id="market">
+  <div class="section-inner">
+    <div class="section-eyebrow">Market opportunity</div>
+    <h2 class="section-h2">A <em>$23.47B market</em><br/>growing at 16.5% CAGR</h2>
+    <p class="section-lead">340,000 SME and mid-market OT operators across UK, Germany, and Netherlands with no adequate protection and growing regulatory obligation to act.</p>
+    <div class="market-grid">
+      <div>
+        <div class="market-funnel">
+          <div class="funnel-row" style="background:rgba(0,212,255,.06);border:1px solid var(--border)">
+            <div>
+              <div class="funnel-label">TAM</div>
+              <div class="funnel-sub">Global OT security market 2025</div>
+            </div>
+            <div class="funnel-val" style="color:var(--gray2)">$23.47B</div>
+          </div>
+          <div class="funnel-row" style="background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2)">
+            <div>
+              <div class="funnel-label">SAM</div>
+              <div class="funnel-sub">UK+DE+NL · all OT sectors · SME/mid-market</div>
+            </div>
+            <div class="funnel-val" style="color:var(--cyan)">£1.2B</div>
+          </div>
+          <div class="funnel-row" style="background:rgba(0,212,255,.16);border:1px solid rgba(0,212,255,.3)">
+            <div>
+              <div class="funnel-label">SOM</div>
+              <div class="funnel-sub">~400 customers · 0.12% SAM penetration</div>
+            </div>
+            <div class="funnel-val" style="color:var(--cyan)">£50M</div>
+          </div>
+        </div>
+        <div style="margin-top:24px;padding:16px 20px;background:var(--navy);border:1px solid var(--border);border-radius:10px">
+          <div style="font-size:12px;color:var(--gray2);margin-bottom:4px">Average customer value</div>
+          <div style="font-family:var(--ff-head);font-size:26px;font-weight:700;color:var(--cyan)">£35,000 <span style="font-size:14px;color:var(--gray2);font-weight:400">/ year / organisation</span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px">Revenue projections</div>
+        <div class="year-grid">
+          <div class="year-card">
+            <div>
+              <div class="year-label">Year 1 — 2026</div>
+              <div class="year-arr">£1.2M</div>
+            </div>
+            <div class="year-detail">~18 customers<br/>UK direct · beachhead</div>
+          </div>
+          <div class="year-card">
+            <div>
+              <div class="year-label">Year 2 — 2027</div>
+              <div class="year-arr">£7.5M</div>
+            </div>
+            <div class="year-detail">~125 logos<br/>Direct + MSSP channel</div>
+          </div>
+          <div class="year-card" style="border-color:var(--cyan)">
+            <div>
+              <div class="year-label">Year 3 — 2028</div>
+              <div class="year-arr" style="font-size:28px">£50M</div>
+            </div>
+            <div class="year-detail">~400 logos<br/>UK + DE + NL at scale</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section" id="team">
+  <div class="section-inner">
+    <div class="section-eyebrow">The team</div>
+    <h2 class="section-h2">Research-led,<br/><em>industry-focused</em></h2>
+    <p class="section-lead">Spun out of UWE Bristol in collaboration with Cardiff University — combining AI, digital manufacturing, OT cybersecurity, and commercial expertise.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-name">Dr Shanshan Zhao</div>
+        <div class="team-role">Principal Investigator · Lecturer in Digital Manufacturing, UWE Bristol</div>
+        <div class="team-bio">Specialises in AI-driven fault diagnosis, physics-informed machine learning, and OT security. PI on the SRIP-funded OT-RAID project. Author of work on reliable and interpretable predictive maintenance in digital twin environments.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-name">Advisory & Collaboration</div>
+        <div class="team-role">Cardiff University · Dr Kang Jia, XJTU</div>
+        <div class="team-bio">Cardiff University Computer Science provides advisory input on Stage 2 technical development. Dr Kang Jia at Xi'an Jiaotong University's School of Mechanical Engineering provides international research collaboration on physics-informed learning methodologies.</div>
+      </div>
+    </div>
+    <div class="partner-strip">
+      <div class="partner-label">Partners & affiliations</div>
+      <div class="partner-item">UWE Bristol</div>
+      <div class="partner-item">Cardiff University</div>
+      <div class="partner-item">Innovate UK</div>
+      <div class="partner-item">Thales</div>
+      <div class="partner-item">Make UK</div>
+      <div class="partner-item">NCSC</div>
+      <div class="partner-item">XJTU</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-inner">
+    <div class="section-eyebrow" style="text-align:center;justify-content:center;display:flex">Get involved</div>
+    <h2 class="cta-h2">If your organisation runs OT systems,<br/><em>we want to hear from you</em></h2>
+    <p class="cta-sub">We are in market validation now — looking for pilot customers, industry advisors, and strategic partners to shape what OT-RAID becomes. No sales pitch. No obligation.</p>
+    <div class="cta-actions">
+      <a href="mailto:ot-raid@uwe.ac.uk" class="btn-primary">Contact the team</a>
+      <a href="#solution" class="btn-secondary">Learn more</a>
+    </div>
+    <div class="cta-tags">
+      <span class="cta-tag">Pilot customers</span>
+      <span class="cta-tag">Industry advisors</span>
+      <span class="cta-tag">MSSP partners</span>
+      <span class="cta-tag">OT system integrators</span>
+      <span class="cta-tag">Investors</span>
+      <span class="cta-tag">Academic collaborators</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">OT<span>-RAID</span></div>
+  <div class="footer-links">
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#sectors">Sectors</a>
+    <a href="#market">Market</a>
+    <a href="#team">Team</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025–2026 OT-RAID · UWE Bristol · ot-raid@uwe.ac.uk · Confidential</div>
+</footer>
+
+<!-- Smooth scroll for all browsers -->
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Nav highlight on scroll
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop - 80;
+    if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.style.color = link.getAttribute('href') === '#' + current
+      ? 'var(--cyan)' : '';
+  });
+});
+
+// Fade in sections on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.problem-card, .capability-item, .sector-card, .team-card, .year-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
